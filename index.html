@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff004d'/%3E%3Cstop offset='.35' stop-color='%23ffd400'/%3E%3Cstop offset='.7' stop-color='%2300c853'/%3E%3Cstop offset='1' stop-color='%237c4dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23111'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 role=%22img%22 aria-label=%22MIAL 3D%22%3E %3Cdefs%3E %3ClinearGradient id=%22icBar%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%220%22%3E %3Cstop offset=%220%22 stop-color=%22%23ff004d%22/%3E%3Cstop offset=%22.3%22 stop-color=%22%23ffd400%22/%3E %3Cstop offset=%22.62%22 stop-color=%22%2300c853%22/%3E%3Cstop offset=%221%22 stop-color=%22%237c4dff%22/%3E %3C/linearGradient%3E %3Cmask id=%22icSlice%22%3E %3Crect x=%220%22 y=%220%22 width=%2264%22 height=%2264%22 fill=%22%23fff%22/%3E %3Crect x=%220%22 y=%2227%22 width=%2264%22 height=%224%22 fill=%22%23000%22/%3E %3Crect x=%220%22 y=%2238%22 width=%2264%22 height=%224%22 fill=%22%23000%22/%3E %3C/mask%3E %3C/defs%3E %3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23111111%22/%3E %3Cpath d=%22M15 47 V20 L32 41 L49 20 V47%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%229%22 stroke-linejoin=%22miter%22 mask=%22url(%23icSlice)%22/%3E %3Crect x=%2215%22 y=%2252%22 width=%2234%22 height=%225%22 rx=%222.5%22 fill=%22url(%23icBar)%22/%3E %3C/svg%3E">
 <style>
 :root{
   --ink:#0a0a0a; --ink2:#52525b; --line:#e7e7ea; --bg:#ffffff; --soft:#f6f6f7;
@@ -43,6 +43,10 @@ header{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:
 .hrow{display:flex;align-items:center;gap:18px;height:64px}
 .logo{font-family:"Archivo Black",sans-serif;font-size:clamp(20px,4.4vw,26px);letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
 .logo .dot{width:14px;height:14px;border-radius:50%;background:var(--rainbow);flex:0 0 auto}
+.logo svg.mark{height:34px;width:auto;display:block;color:var(--ink)}
+footer .logo svg.mark{height:44px}
+.abar .logo svg.mark{height:22px;color:var(--bg)}
+body[data-top="degradado"] header .logo svg.mark{color:#fff}
 nav.main{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 nav.main a{padding:6px 0;border-bottom:3px solid transparent}
 nav.main a:hover{border-bottom-color:var(--ink)}
@@ -246,7 +250,7 @@ body[data-top="degradado"] #cartBtn{background:#fff;color:#0a0a0a}
   <div id="strip"></div>
   <header>
     <div class="wrap hrow">
-      <a class="logo" href="#/"><span class="dot"></span><span id="brandTxt">MIAL</span></a>
+      <a class="logo" href="#/" id="brandLink" aria-label="MIAL 3D"></a>
       <nav class="main">
         <a href="#productos">Productos</a>
         <a href="#personaliza">Personaliza</a>
@@ -325,7 +329,7 @@ body[data-top="degradado"] #cartBtn{background:#fff;color:#0a0a0a}
     <div class="wrap">
       <div class="fcols">
         <div>
-          <div class="logo" style="font-size:24px;margin-bottom:12px"><span class="dot"></span><span id="footBrand">MIAL</span></div>
+          <div class="logo" style="font-size:24px;margin-bottom:12px" id="footLogo"></div>
           <p id="footTag"></p>
         </div>
         <div>
@@ -357,7 +361,7 @@ body[data-top="degradado"] #cartBtn{background:#fff;color:#0a0a0a}
 <div id="admin" class="hide">
   <div class="abar">
     <div class="wrap">
-      <span class="logo"><span class="dot"></span>Panel <span id="admBrand">MIAL</span></span>
+      <span class="logo" id="admLogo"></span>
       <span id="tokState" class="tag" style="margin-left:auto"></span>
       <button class="btn sm ghost" onclick="askToken()">Llave GitHub</button>
       <a class="btn sm ghost" href="#/" >Ver tienda</a>
@@ -418,18 +422,42 @@ async function loadAll(){
 }
 
 /* ------------------------- tienda ------------------------- */
+function markSVG(uid, compact){
+  return `<svg viewBox="0 0 470 152" class="mark" role="img" aria-label="MIAL 3D">
+    <defs><linearGradient id="bar${uid}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff004d"/><stop offset=".22" stop-color="#ff7a00"/>
+      <stop offset=".42" stop-color="#ffd400"/><stop offset=".62" stop-color="#00c853"/>
+      <stop offset=".82" stop-color="#00b0ff"/><stop offset="1" stop-color="#7c4dff"/></linearGradient>
+    <mask id="sl${uid}"><rect x="-20" y="0" width="510" height="152" fill="#fff"/>
+      ${(compact ? [[50,8],[88,8]] : [[42,7],[70,7],[98,7]]).map(([y,t]) =>
+        `<rect x="-20" y="${y}" width="510" height="${t}" fill="#000"/>`).join('')}</mask></defs>
+    <g mask="url(#sl${uid})"><text x="0" y="112" font-family="Archivo Black, Arial Black, sans-serif"
+      font-size="128" letter-spacing="-4" fill="currentColor">MIAL</text></g>
+    <text x="384" y="49" font-family="Archivo Black, Arial Black, sans-serif" font-size="42"
+      letter-spacing="-1" fill="currentColor">3D</text>
+    <rect x="0" y="128" width="372" height="11" rx="5.5" fill="url(#bar${uid})"/></svg>`;
+}
+const useMark = () => ((DB?.settings?.brand || 'MIAL').trim().toUpperCase() === 'MIAL');
+function paintLogos(){
+  const s = DB.settings, txt = esc(s.brand || 'MIAL');
+  const put = (id, uid, compact) => { const e = $('#'+id); if (e) e.innerHTML = useMark() ? markSVG(uid, compact) : `<span class="dot"></span>${txt}`; };
+  put('brandLink','H',true); put('footLogo','F');
+  const a = $('#admLogo');
+  if (a) a.innerHTML = (useMark() ? markSVG('A', true) : `<span class="dot"></span>${txt}`) + '<span style="margin-left:10px">Panel</span>';
+}
 function applyLook(){
   const s = DB.settings || {};
   document.body.dataset.theme = s.theme || 'claro';
   document.body.dataset.top = s.topStyle || 'plano';
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', s.theme === 'oscuro' ? '#0a0a0a' : '#ffffff');
+  paintLogos();
 }
 function paintStatic(){
   const s = DB.settings;
   applyLook();
   $('#strip').textContent = s.announce || '';
-  $('#brandTxt').textContent = s.brand || 'MIAL';
-  ['footBrand','footBrand2','admBrand'].forEach(i => { const e = $('#'+i); if (e) e.textContent = s.brand || 'MIAL'; });
+  paintLogos();
+  const fb = $('#footBrand2'); if (fb) fb.textContent = s.brand || 'MIAL';
   $('#heroSub').textContent = s.sub || '';
   $('#aboutTxt').textContent = s.about || '';
   $('#shipTxt').textContent = s.shipping || '';
