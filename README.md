@@ -1,4 +1,4 @@
-# MIRXANDER — tienda de impresión 3D
+# MIAL — tienda de impresión 3D
 
 Tienda en línea + panel de administración en una sola página.
 

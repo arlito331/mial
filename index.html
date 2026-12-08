@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MIRXANDER — Impresión 3D</title>
-<meta name="description" content="MIRXANDER — clickers 3D, fidgets, juguetes articulados, llaveros personalizados, figuras y gadgets impresos en 3D. Personaliza tus colores, nombres y diseños por WhatsApp.">
+<title>MIAL — Impresión 3D</title>
+<meta name="description" content="MIAL — clickers 3D, fidgets, juguetes articulados, llaveros personalizados, figuras y gadgets impresos en 3D. Personaliza tus colores, nombres y diseños por WhatsApp.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,7 +246,7 @@ body[data-top="degradado"] #cartBtn{background:#fff;color:#0a0a0a}
   <div id="strip"></div>
   <header>
     <div class="wrap hrow">
-      <a class="logo" href="#/"><span class="dot"></span><span id="brandTxt">MIRXANDER</span></a>
+      <a class="logo" href="#/"><span class="dot"></span><span id="brandTxt">MIAL</span></a>
       <nav class="main">
         <a href="#productos">Productos</a>
         <a href="#personaliza">Personaliza</a>
@@ -300,7 +300,7 @@ body[data-top="degradado"] #cartBtn{background:#fff;color:#0a0a0a}
           <label class="fld"><span>Tu nombre</span><input id="cfName" placeholder="Nombre y apellido"></label>
           <label class="fld"><span>¿Qué quieres?</span><select id="cfProd"></select></label>
           <label class="fld"><span>Color o colores</span><input id="cfColor" placeholder="Ej. arcoíris, azul con negro"></label>
-          <label class="fld"><span>Nombre / palabra a imprimir</span><input id="cfText" placeholder="Ej. MIRXANDER"></label>
+          <label class="fld"><span>Nombre / palabra a imprimir</span><input id="cfText" placeholder="Ej. SOFÍA"></label>
           <label class="fld"><span>Cantidad</span><input id="cfQty" type="number" min="1" value="1"></label>
           <label class="fld"><span>Fecha en que lo necesitas</span><input id="cfWhen" placeholder="Ej. antes del 20"></label>
           <label class="fld full"><span>Cuéntanos tu idea</span><textarea id="cfIdea" placeholder="Describe el diseño, el tamaño, para quién es..."></textarea></label>
@@ -325,7 +325,7 @@ body[data-top="degradado"] #cartBtn{background:#fff;color:#0a0a0a}
     <div class="wrap">
       <div class="fcols">
         <div>
-          <div class="logo" style="font-size:24px;margin-bottom:12px"><span class="dot"></span>MIRXANDER</div>
+          <div class="logo" style="font-size:24px;margin-bottom:12px"><span class="dot"></span><span id="footBrand">MIAL</span></div>
           <p id="footTag"></p>
         </div>
         <div>
@@ -341,7 +341,7 @@ body[data-top="degradado"] #cartBtn{background:#fff;color:#0a0a0a}
         </div>
       </div>
       <div class="fbar">
-        <span>© <span id="yr"></span> MIRXANDER · Impresión 3D</span>
+        <span>© <span id="yr"></span> <span id="footBrand2">MIAL</span> · Impresión 3D</span>
         <span><a href="#/admin" style="color:#9a9aa3">Administrar</a></span>
       </div>
     </div>
@@ -357,7 +357,7 @@ body[data-top="degradado"] #cartBtn{background:#fff;color:#0a0a0a}
 <div id="admin" class="hide">
   <div class="abar">
     <div class="wrap">
-      <span class="logo"><span class="dot"></span>Panel MIRXANDER</span>
+      <span class="logo"><span class="dot"></span>Panel <span id="admBrand">MIAL</span></span>
       <span id="tokState" class="tag" style="margin-left:auto"></span>
       <button class="btn sm ghost" onclick="askToken()">Llave GitHub</button>
       <a class="btn sm ghost" href="#/" >Ver tienda</a>
@@ -375,12 +375,12 @@ body[data-top="degradado"] #cartBtn{background:#fff;color:#0a0a0a}
 
 <script>
 /* ===================================================================
-   MIRXANDER — tienda + panel de administración en un solo archivo.
+   MIAL — tienda + panel de administración en un solo archivo.
    Datos: data/catalog.json  ·  Fotos: photos/<producto>/*.jpg
    El panel escribe en GitHub con la API de contenidos (llave privada
    guardada solo en este dispositivo), y GitHub Pages publica el cambio.
    =================================================================== */
-const REPO_DEFAULT = 'arlito331/mirxander', BRANCH_DEFAULT = 'main';
+const REPO_DEFAULT = 'arlito331/mial', BRANCH_DEFAULT = 'main';
 const IS_LOCAL = ['localhost','127.0.0.1','0.0.0.0',''].includes(location.hostname) || location.protocol === 'file:';
 const LS = { tok:'mx_gh_token', admin:'mx_admin', cart:'mx_cart' };
 let DB = null, ORD = { orders:[], requests:[] }, SHA = {}, CART = [], FILTER = 'all', TAB = 'productos';
@@ -428,14 +428,15 @@ function paintStatic(){
   const s = DB.settings;
   applyLook();
   $('#strip').textContent = s.announce || '';
-  $('#brandTxt').textContent = s.brand || 'MIRXANDER';
+  $('#brandTxt').textContent = s.brand || 'MIAL';
+  ['footBrand','footBrand2','admBrand'].forEach(i => { const e = $('#'+i); if (e) e.textContent = s.brand || 'MIAL'; });
   $('#heroSub').textContent = s.sub || '';
   $('#aboutTxt').textContent = s.about || '';
   $('#shipTxt').textContent = s.shipping || '';
   $('#footTag').textContent = s.tagline || '';
   $('#yr').textContent = new Date().getFullYear();
   $('#heroCustom').textContent = s.ctaCustom || '¡Personaliza tu clicker aquí!';
-  const hello = `Hola ${s.brand || 'MIRXANDER'}! Quiero personalizar un producto 3D.`;
+  const hello = `Hola ${s.brand || 'MIAL'}! Quiero personalizar un producto 3D.`;
   $('#bigWA').textContent = s.ctaCustom || '¡Personaliza tu clicker aquí!';
   $('#bigWA').href = waLink(hello);
   $('#fab').href = waLink(hello);
@@ -445,7 +446,7 @@ function paintStatic(){
   $('#cfProd').innerHTML = `<option value="">Un diseño totalmente nuevo</option>` +
     (DB.categories||[]).map(c=>`<option>${esc(c.name)}</option>`).join('') +
     activeProducts().map(p=>`<option>${esc(p.name)}</option>`).join('');
-  document.title = `${s.brand || 'MIRXANDER'} — ${s.tagline || 'Impresión 3D'}`;
+  document.title = `${s.brand || 'MIAL'} — ${s.tagline || 'Impresión 3D'}`;
 }
 const activeProducts = () => (DB?.products||[]).filter(p=>p.active !== false);
 
@@ -1183,7 +1184,7 @@ function paintDemo(){
     <span style="font-size:11px;font-weight:700;color:var(--ink2);line-height:1.35">Solo para ver. Para dejarlo fijo, guárdalo en Ajustes del panel.</span>`;
 }
 function demoSet(k, v){ DB.settings[k] = v; applyLook(); paintStatic(); paintChips(); paintGrid(); paintDemo(); }
-function demoName(){ DB.settings.brand = DB.settings.brand === 'MIRXANDER' ? 'MIAL' : 'MIRXANDER'; paintStatic(); paintDemo(); }
+function demoName(){ DB.settings.brand = DB.settings.brand === 'MIAL' ? 'MIRXANDER' : 'MIAL'; paintStatic(); paintDemo(); }
 
 /* ----------------------- rutas e inicio ----------------------- */
 function route(){

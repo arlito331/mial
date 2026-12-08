@@ -1,6 +1,6 @@
 {
  "settings": {
-  "brand": "MIRXANDER",
+  "brand": "MIAL",
   "tagline": "Impresión 3D que se siente en la mano",
   "sub": "Clickers, fidgets, articulados, llaveros y figuras. Hechos por encargo, en los colores que tú elijas.",
   "whatsapp": "50760859711",
@@ -9,11 +9,13 @@
   "announce": "Envíos en todo Panamá · Personalizaciones por WhatsApp",
   "ctaCustom": "¡PERSONALIZA TU CLICKER AQUÍ!",
   "adminPassHash": "1c590fe46278ea2f471995bb35e849eb72990aa6eb1f4da8147ce86fe81770de",
-  "repo": "arlito331/mirxander",
+  "repo": "arlito331/mial",
   "branch": "main",
-  "about": "MIRXANDER es un taller de impresión 3D. Cada pieza se imprime por encargo, capa por capa, en el color y el diseño que el cliente pide. Nada es producción en masa: si lo quieres distinto, se hace distinto.",
+  "about": "MIAL es un taller de impresión 3D. Cada pieza se imprime por encargo, capa por capa, en el color y el diseño que el cliente pide. Nada es producción en masa: si lo quieres distinto, se hace distinto.",
   "shipping": "Entrega en Ciudad de Panamá y envíos a todo el país. El tiempo de impresión es de 1 a 4 días según el producto y la personalización.",
-  "updated": "2026-12-08"
+  "updated": "2026-12-08",
+  "theme": "oscuro",
+  "topStyle": "plano"
  },
  "categories": [
   {
@@ -131,7 +133,7 @@
    "name": "Clicker Infinito",
    "cat": "clickers",
    "price": 8,
-   "desc": "El clicker original de MIRXANDER. Botón con recorrido suave y sonido satisfactorio, impreso en una sola pieza. Cabe en el bolsillo y nunca se queda sin batería.",
+   "desc": "El clicker original de MIAL. Botón con recorrido suave y sonido satisfactorio, impreso en una sola pieza. Cabe en el bolsillo y nunca se queda sin batería.",
    "colors": [
     "Arcoíris",
     "Negro",
