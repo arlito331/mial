@@ -386,6 +386,7 @@ body[data-top="degradado"] #cartBtn{background:#fff;color:#0a0a0a}
    El panel escribe en GitHub con la API de contenidos (llave privada
    guardada solo en este dispositivo), y GitHub Pages publica el cambio.
    =================================================================== */
+const APP_V = 3;
 const REPO_DEFAULT = 'arlito331/mial', BRANCH_DEFAULT = 'main';
 const IS_LOCAL = ['localhost','127.0.0.1','0.0.0.0',''].includes(location.hostname) || location.protocol === 'file:';
 const LS = { tok:'mx_gh_token', admin:'mx_admin', cart:'mx_cart' };
@@ -1324,8 +1325,20 @@ function route(){
 window.addEventListener('hashchange', () => {
   if (location.hash.startsWith('#/') || location.hash === '') route();
 });
+function recargarNueva(){
+  const u = location.pathname + '?v=' + Date.now() + location.hash;
+  location.replace(u);
+}
+function checkVersion(){
+  const v = Number(DB?.settings?.appV || 0);
+  if (v > APP_V) $('#toast').innerHTML = '';
+  if (v > APP_V){
+    toast('Hay una versión nueva de la tienda &nbsp;<button onclick="recargarNueva()" style="background:var(--bg);color:var(--ink);font-weight:900;border-radius:999px;padding:7px 13px;font-size:12px">Actualizar</button>', 60000);
+  }
+}
 (async function init(){
   if (!(await loadAll())) return;
+  checkVersion();
   loadCart(); route();
   if (!location.hash.startsWith('#/') && location.hash){ const el = document.querySelector(location.hash); el?.scrollIntoView(); }
 })();
