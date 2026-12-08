@@ -183,7 +183,7 @@ footer ul{list-style:none;padding:0;margin:0}
 .atab{flex:0 0 auto;border-radius:999px;padding:10px 15px;font-weight:900;font-size:12.5px;text-transform:uppercase;
  letter-spacing:.04em;background:var(--soft);color:var(--ink)}
 .atab.on{background:var(--ink);color:var(--bg)}
-.tag{display:inline-block;background:var(--soft);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.tag{display:inline-block;background:var(--soft);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
 .tag.ok{background:#dcfce7;color:#065f46}.tag.warn{background:#fef3c7;color:#92400e}.tag.bad{background:#fee2e2;color:#991b1b}
 .arow{display:flex;gap:14px;align-items:center;padding:14px;border:2px solid var(--line);border-radius:16px;margin-bottom:10px;flex-wrap:wrap}
 .arow .t{width:62px;height:62px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:26px;overflow:hidden;flex:0 0 auto}
@@ -362,7 +362,9 @@ body[data-top="degradado"] #cartBtn{background:#fff;color:#0a0a0a}
   <div class="abar">
     <div class="wrap">
       <span class="logo" id="admLogo"></span>
-      <span id="tokState" class="tag" style="margin-left:auto"></span>
+      <span id="whoChip" class="tag" style="margin-left:auto"></span>
+      <span id="tokState" class="tag"></span>
+      <button class="btn sm ghost" onclick="miCuenta()">Mi cuenta</button>
       <button class="btn sm ghost" onclick="askToken()">Llave GitHub</button>
       <a class="btn sm ghost" href="#/" >Ver tienda</a>
       <button class="btn sm ghost" onclick="logout()">Salir</button>
@@ -614,7 +616,12 @@ function sendCustom(){
    PANEL DE ADMINISTRACIÓN
    ================================================================= */
 const token = () => localStorage.getItem(LS.tok) || '';
-const isAdmin = () => localStorage.getItem(LS.admin) === '1';
+const USERS = () => (DB?.settings?.users || []);
+const ME = () => USERS().find(u => u.u === localStorage.getItem(LS.admin)) || null;
+const isAdmin = () => !!ME();
+const isOwner = () => ME()?.r === 'dueno';
+const myName = () => ME()?.n || '';
+const stamp = m => m + (myName() ? ' · por ' + myName() : '');
 const api = p => `https://api.github.com/repos/${repo()}/contents/${p}`;
 const ghHead = () => ({ Authorization:'Bearer ' + token(), Accept:'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' });
 const b64 = str => { const u = new TextEncoder().encode(str); let s=''; u.forEach(c=>s+=String.fromCharCode(c)); return btoa(s); };
@@ -636,11 +643,11 @@ async function ghPut(path, contentB64, msg, tries=0){
 }
 async function saveCatalog(msg='Actualizar catálogo'){
   DB.settings.updated = today();
-  await ghPut('data/catalog.json', b64(JSON.stringify(DB, null, 1)), msg);
+  await ghPut('data/catalog.json', b64(JSON.stringify(DB, null, 1)), stamp(msg));
 }
 async function saveOrders(msg='Actualizar pedidos'){
   ORD.updated = today();
-  await ghPut('data/orders.json', b64(JSON.stringify(ORD, null, 1)), msg);
+  await ghPut('data/orders.json', b64(JSON.stringify(ORD, null, 1)), stamp(msg || 'Actualizar pedidos'));
 }
 async function withSave(msg, fn){
   const t = $('#toast'); toast('<span class="spin"></span> Guardando…', 60000);
@@ -678,30 +685,66 @@ function paintTokState(){
   el.style.marginLeft = 'auto';
 }
 function logout(){ localStorage.removeItem(LS.admin); location.hash = '#/'; route(); }
+function miCuenta(){
+  const m = ME(); if (!m) return;
+  $('#modal').innerHTML = `<div class="ov" onclick="if(event.target===this)closeModal()"><div class="sheet narrow" style="padding:26px">
+    <button class="x" onclick="closeModal()">✕</button>
+    <h2 style="font-size:24px;margin-bottom:4px">Mi cuenta</h2>
+    <p style="color:var(--ink2);font-weight:600;font-size:14px;margin:0 0 18px">${esc(m.n)} · ${m.r==='dueno'?'dueño (puede todo)':'ayudante (fotos, inventario y pedidos)'}${m.temp?' · clave temporal':''}</p>
+    <div class="ff">
+      <label><span>Clave nueva</span><input id="mp1" type="password" placeholder="mínimo 6 caracteres"></label>
+      <label><span>Repítela</span><input id="mp2" type="password"></label>
+    </div>
+    <button class="btn big" style="margin-top:16px" onclick="saveMyPass()">Cambiar mi clave</button>
+    <div class="note" style="margin-top:14px">Esta clave es solo tuya. Para guardarla necesitas tener puesta tu llave de GitHub.</div>
+  </div></div>`;
+}
+async function saveMyPass(){
+  const a = $('#mp1').value, b = $('#mp2').value, m = ME();
+  if (a.length < 6){ toast('La clave debe tener al menos 6 caracteres'); return; }
+  if (a !== b){ toast('Las dos claves no son iguales'); return; }
+  const real = DB.settings.users.find(u => u.u === m.u);
+  const before = { p: real.p, temp: real.temp };
+  real.p = await passHash(m.u, a); delete real.temp;
+  closeModal();
+  if (!(await withSave('Cambiar la clave de ' + m.n))) { real.p = before.p; if (before.temp) real.temp = true; }
+  else toast('Clave cambiada ✓ úsala la próxima vez');
+}
 
 /* ----------------------- entrada al panel ----------------------- */
 function loginScreen(){
+  const last = localStorage.getItem('mx_lastuser') || '';
   $('#apane').innerHTML = `<div style="max-width:420px;margin:40px auto">
     <h1 style="font-size:34px;margin-bottom:10px">Panel privado</h1>
-    <p style="color:var(--ink2);font-weight:600;margin:0 0 20px">Entra con tu clave para administrar la tienda.</p>
-    <div class="ff"><label class="full"><span>Clave</span><input id="pw" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></label></div>
+    <p style="color:var(--ink2);font-weight:600;margin:0 0 20px">Entra con tu usuario y tu clave.</p>
+    <div class="ff">
+      <label class="full"><span>¿Quién eres?</span><select id="who">${USERS().map(u=>`<option value="${esc(u.u)}" ${u.u===last?'selected':''}>${esc(u.n)}</option>`).join('')}</select></label>
+      <label class="full"><span>Tu clave</span><input id="pw" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></label>
+    </div>
     <button class="btn big" style="margin-top:14px" onclick="doLogin()">Entrar</button>
-    <div class="note" style="margin-top:16px">Si olvidaste la clave se puede cambiar desde el archivo de datos. La clave solo esconde el panel: los cambios reales necesitan además tu llave de GitHub.</div>
+    <div class="note" style="margin-top:16px">Cada quien tiene su propia clave. Si la olvidas, cualquiera de los dueños te la cambia desde Ajustes → Equipo.</div>
     <div style="margin-top:18px"><a href="#/" style="font-weight:800;color:var(--ink2);font-size:13px">← Volver a la tienda</a></div></div>`;
   $('#atabs').innerHTML = ''; $('#tokState')?.classList.add('hide');
 }
+const passHash = (u, pw) => sha256(`mial::${u}::${pw}`);
 async function doLogin(){
-  const pw = $('#pw').value || '';
-  const h = await sha256('mirx::' + pw);
-  if (h === DB.settings.adminPassHash){ localStorage.setItem(LS.admin, '1'); route(); }
-  else { toast('Clave incorrecta'); $('#pw').value = ''; }
+  const who = $('#who').value, pw = $('#pw').value || '';
+  const user = USERS().find(x => x.u === who);
+  if (user && await passHash(who, pw) === user.p){
+    localStorage.setItem(LS.admin, who); localStorage.setItem('mx_lastuser', who);
+    TAB = 'productos'; route();
+    if (user.temp) setTimeout(()=>toast('Tu clave es temporal — cámbiala en "Mi cuenta"', 5200), 700);
+  } else { toast('Usuario o clave incorrectos'); $('#pw').value = ''; }
 }
 
 /* ----------------------- pestañas ----------------------- */
-const TABS = [['productos','Productos'],['pedidos','Pedidos'],['personalizaciones','Personalizaciones'],
+const TABS_ALL = [['productos','Productos'],['pedidos','Pedidos'],['personalizaciones','Personalizaciones'],
               ['colores','Colores'],['categorias','Categorías'],['ajustes','Ajustes']];
+const TABS_HELP = ['productos','pedidos','personalizaciones'];
+const TABS = () => isOwner() ? TABS_ALL : TABS_ALL.filter(([id]) => TABS_HELP.includes(id));
 function paintTabs(){
-  $('#atabs').innerHTML = TABS.map(([id,n])=>{
+  if (!TABS().some(([id]) => id === TAB)) TAB = 'productos';
+  $('#atabs').innerHTML = TABS().map(([id,n])=>{
     let extra = '';
     if (id==='pedidos'){ const k = ORD.orders.filter(o=>o.status!=='entregado').length; if (k) extra = ` (${k})`; }
     if (id==='personalizaciones'){ const k = ORD.requests.filter(o=>o.status!=='listo').length; if (k) extra = ` (${k})`; }
@@ -712,6 +755,8 @@ function paintTabs(){
 function setTab(t){ TAB = t; paintTabs(); paintPane(); window.scrollTo({top:0}); }
 function paintPane(){
   paintTokState(); $('#tokState')?.classList.remove('hide');
+  const w = $('#whoChip');
+  if (w){ const m = ME(); w.textContent = m ? `${m.n} · ${m.r === 'dueno' ? 'dueño' : 'ayudante'}` : ''; w.className = 'tag'; }
   ({ productos:tabProductos, pedidos:tabPedidos, personalizaciones:tabRequests,
      colores:tabColores, categorias:tabCategorias, ajustes:tabAjustes }[TAB] || tabProductos)();
 }
@@ -721,7 +766,7 @@ function tabProductos(){
   const ps = DB.products || [];
   $('#apane').innerHTML = `
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px">
-      <button class="btn" onclick="editProduct(null)">+ Producto nuevo</button>
+      ${isOwner() ? '<button class="btn" onclick="editProduct(null)">+ Producto nuevo</button>' : ''}
       <input id="psearch" placeholder="Buscar producto…" oninput="tabProductos.filter=this.value;renderProdList()"
         style="flex:1;min-width:180px;border:2.5px solid var(--line);border-radius:14px;padding:12px;font-weight:600">
     </div>
@@ -736,7 +781,7 @@ function renderProdList(){
     <div class="arow">
       <div class="t">${(p.photos||[])[0] ? `<img src="${esc(srcOf(p.photos[0]))}" alt="">` : catIcon(p.cat)}</div>
       <div class="i"><b>${esc(p.name)}</b>
-        <small>${esc(catName(p.cat))} · ${money(p.price)} · ${Number(p.stock)>0?`${p.stock} en stock`:'por encargo'} · ${(p.photos||[]).length} foto(s)</small>
+        <small>${esc(catName(p.cat))} · ${money(p.price)} · ${Number(p.stock)>0?`${p.stock} en stock`:'por encargo'} · ${(p.photos||[]).length} foto(s)${p.by?` · último cambio: ${esc(p.by)}`:''}</small>
         <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap">
           ${p.active===false?'<span class="tag bad">Oculto</span>':'<span class="tag ok">Visible</span>'}
           ${p.featured?'<span class="tag">Favorito</span>':''}
@@ -744,9 +789,9 @@ function renderProdList(){
         </div>
       </div>
       <div style="display:flex;gap:7px;flex-wrap:wrap">
-        <button class="btn sm ghost" onclick="editProduct('${p.id}')">Editar</button>
-        <button class="btn sm ghost" onclick="toggleActive('${p.id}')">${p.active===false?'Mostrar':'Ocultar'}</button>
-        <button class="btn sm ghost" onclick="delProduct('${p.id}')">Eliminar</button>
+        <button class="btn sm ghost" onclick="editProduct('${p.id}')">${isOwner()?'Editar':'Fotos e inventario'}</button>
+        ${isOwner()?`<button class="btn sm ghost" onclick="toggleActive('${p.id}')">${p.active===false?'Mostrar':'Ocultar'}</button>
+        <button class="btn sm ghost" onclick="delProduct('${p.id}')">Eliminar</button>`:''}
       </div>
     </div>`).join('') : `<div class="empty"><div class="big">📦</div>No hay productos todavía.</div>`;
 }
@@ -778,7 +823,7 @@ function drawProductForm(isNew){
     <div class="ff">
       <label class="full"><span>Nombre</span><input id="f_name" value="${esc(p.name)}" placeholder="Ej. Clicker Infinito"></label>
       <label><span>Categoría</span><select id="f_cat">${DB.categories.map(c=>`<option value="${c.id}" ${c.id===p.cat?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
-      <label><span>Precio (${DB.settings.currency||'$'})</span><input id="f_price" type="number" step="0.01" min="0" value="${esc(p.price)}"></label>
+      <label><span>Precio (${DB.settings.currency||'$'})${isOwner()?'':' — solo el dueño'}</span><input id="f_price" type="number" step="0.01" min="0" value="${esc(p.price)}" ${isOwner()?'':'disabled'}></label>
       <label><span>Inventario (0 = por encargo)</span><input id="f_stock" type="number" min="0" value="${esc(p.stock||0)}"></label>
       <label><span>Mostrar en la tienda</span><select id="f_active"><option value="1" ${p.active!==false?'selected':''}>Sí, visible</option><option value="0" ${p.active===false?'selected':''}>No, oculto</option></select></label>
       <label class="full"><span>Descripción</span><textarea id="f_desc" placeholder="Cómo se siente, de qué tamaño es, para quién sirve…">${esc(p.desc||'')}</textarea></label>
@@ -803,7 +848,8 @@ function drawProductForm(isNew){
 function readForm(){
   const p = window.PEDIT;
   p.name = $('#f_name').value.trim(); p.cat = $('#f_cat').value;
-  p.price = Number($('#f_price').value || 0); p.stock = Number($('#f_stock').value || 0);
+  if (isOwner()) p.price = Number($('#f_price').value || 0);
+  p.stock = Number($('#f_stock').value || 0);
   p.desc = $('#f_desc').value.trim(); p.active = $('#f_active').value === '1';
   p.custom = $('#f_custom').value === '1'; p.featured = $('#f_feat').value === '1';
 }
@@ -817,6 +863,7 @@ function rmPhoto(i){ readForm(); window.PEDIT.photos.splice(i,1); drawProductFor
 async function saveProduct(isNew){
   readForm(); const p = window.PEDIT;
   if (!p.name){ toast('Ponle un nombre al producto'); return; }
+  p.by = myName(); p.at = today();
   if (isNew) DB.products.unshift(p);
   else DB.products = DB.products.map(x => x.id === p.id ? p : x);
   closeModal();
@@ -849,7 +896,7 @@ async function upPhotos(files){
     try {
       const data = await shrink(list[i]);
       const path = `photos/${p.id}/${Date.now()}-${i}.jpg`;
-      await ghPut(path, data, `Foto de ${p.name||p.id}`);
+      await ghPut(path, data, stamp(`Foto de ${p.name||p.id}`));
       p.photos = p.photos || []; p.photos.push(path);
     } catch(e){
       toast('No se pudo subir la foto: ' + esc(e.message === 'BADTOKEN' ? 'la llave no sirve' : e.message), 5000);
@@ -1156,12 +1203,9 @@ function tabAjustes(){
     </div>
     <button class="btn big" style="margin-top:18px" onclick="saveSettings()">Guardar ajustes</button>
 
-    <h2 style="font-size:22px;margin:38px 0 10px">Clave del panel</h2>
-    <div class="ff">
-      <label><span>Clave nueva</span><input id="s_pw1" type="password" placeholder="mínimo 6 caracteres"></label>
-      <label><span>Repítela</span><input id="s_pw2" type="password"></label>
-    </div>
-    <button class="btn" style="margin-top:14px" onclick="changePass()">Cambiar clave</button>
+    <h2 style="font-size:22px;margin:38px 0 10px">Equipo</h2>
+    <div id="team"></div>
+    <button class="btn" style="margin-top:6px" onclick="editUser(-1)">+ Agregar persona</button>
 
     <h2 style="font-size:22px;margin:38px 0 10px">Dónde vive la tienda</h2>
     <div class="ff">
@@ -1171,6 +1215,7 @@ function tabAjustes(){
     <button class="btn ghost" style="margin-top:14px" onclick="saveRepo()">Guardar ubicación</button>
     <div class="note" style="margin-top:16px">Última actualización de los datos: ${esc(s.updated||'—')} · ${(DB.products||[]).length} productos · ${(DB.colors||[]).length} colores · ${ORD.orders.length} pedidos</div>
   </div>`;
+  paintTeam();
 }
 async function saveSettings(){
   const s = DB.settings;
@@ -1182,12 +1227,64 @@ async function saveSettings(){
   s.about = $('#s_about').value.trim(); s.shipping = $('#s_ship').value.trim();
   await withSave('Ajustes de la tienda');
 }
-async function changePass(){
-  const a = $('#s_pw1').value, b = $('#s_pw2').value;
-  if (a.length < 6){ toast('La clave debe tener al menos 6 caracteres'); return; }
-  if (a !== b){ toast('Las dos claves no son iguales'); return; }
-  DB.settings.adminPassHash = await sha256('mirx::' + a);
-  if (await withSave('Cambiar clave del panel')) { $('#s_pw1').value = $('#s_pw2').value = ''; toast('Clave cambiada ✓ úsala la próxima vez'); }
+function paintTeam(){
+  const el = $('#team'); if (!el) return;
+  el.innerHTML = USERS().map((u,i)=>`
+    <div class="arow">
+      <div class="t" style="font-family:'Archivo Black';font-size:20px">${esc((u.n||'?')[0])}</div>
+      <div class="i"><b>${esc(u.n)}</b><small>usuario: ${esc(u.u)}</small>
+        <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap">
+          <span class="tag ${u.r==='dueno'?'ok':''}">${u.r==='dueno'?'dueño':'ayudante'}</span>
+          ${u.temp?'<span class="tag warn">clave temporal</span>':''}
+          ${ME()?.u===u.u?'<span class="tag">eres tú</span>':''}
+        </div></div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn sm ghost" onclick="editUser(${i})">Editar</button>
+        ${ME()?.u!==u.u?`<button class="btn sm ghost" onclick="delUser(${i})">Quitar</button>`:''}
+      </div>
+    </div>`).join('');
+}
+function editUser(i){
+  const isNew = i < 0, u = isNew ? { u:'', n:'', r:'ayudante' } : {...USERS()[i]};
+  $('#modal').innerHTML = `<div class="ov" onclick="if(event.target===this)closeModal()"><div class="sheet narrow" style="padding:26px">
+    <button class="x" onclick="closeModal()">✕</button>
+    <h2 style="font-size:24px;margin-bottom:16px">${isNew?'Agregar persona':'Editar a '+esc(u.n)}</h2>
+    <div class="ff">
+      <label><span>Nombre</span><input id="u_n" value="${esc(u.n)}" placeholder="Ej. Miro"></label>
+      <label><span>Usuario (sin espacios)</span><input id="u_u" value="${esc(u.u)}" ${isNew?'':'readonly'} placeholder="miro"></label>
+      <label class="full"><span>Nivel</span><select id="u_r">
+        <option value="dueno" ${u.r==='dueno'?'selected':''}>Dueño — puede todo, incluso precios, borrar y equipo</option>
+        <option value="ayudante" ${u.r!=='dueno'?'selected':''}>Ayudante — fotos, inventario, pedidos y personalizaciones</option></select></label>
+      <label class="full"><span>${isNew?'Clave':'Clave nueva (deja vacío para no cambiarla)'}</span><input id="u_p" type="password" placeholder="mínimo 6 caracteres"></label>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:18px"><button class="btn" style="flex:1" onclick="saveUser(${i})">Guardar</button>
+      <button class="btn ghost" onclick="closeModal()">Cancelar</button></div>
+    <div class="note" style="margin-top:14px">Dale la clave en persona o por WhatsApp y pídele que la cambie en "Mi cuenta" la primera vez.</div>
+  </div></div>`;
+}
+async function saveUser(i){
+  const isNew = i < 0;
+  const n = $('#u_n').value.trim();
+  const id = $('#u_u').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  const r = $('#u_r').value, pw = $('#u_p').value;
+  if (!n || !id){ toast('Falta el nombre o el usuario'); return; }
+  if (isNew && USERS().some(x=>x.u===id)){ toast('Ese usuario ya existe'); return; }
+  if ((isNew || pw) && pw.length < 6){ toast('La clave debe tener al menos 6 caracteres'); return; }
+  const before = JSON.parse(JSON.stringify(DB.settings.users));
+  if (isNew) DB.settings.users.push({ u:id, n, r, p: await passHash(id, pw), temp:true });
+  else { const x = DB.settings.users[i]; x.n = n; x.r = r; if (pw){ x.p = await passHash(x.u, pw); x.temp = true; } }
+  closeModal();
+  if (await withSave((isNew?'Agregar a ':'Editar a ') + n)) tabAjustes();
+  else DB.settings.users = before;
+}
+function delUser(i){
+  const u = USERS()[i];
+  if (u.r === 'dueno' && USERS().filter(x=>x.r==='dueno').length <= 1){ toast('Tiene que quedar al menos un dueño'); return; }
+  confirmBox(`¿Quitar a ${u.n}?`, 'No podrá entrar más al panel. Lo que ya hizo en la tienda se queda.', async () => {
+    const before = JSON.parse(JSON.stringify(DB.settings.users));
+    DB.settings.users.splice(i,1); closeModal();
+    if (await withSave('Quitar a ' + u.n)) tabAjustes(); else DB.settings.users = before;
+  });
 }
 async function saveRepo(){
   DB.settings.repo = $('#s_repo').value.trim(); DB.settings.branch = $('#s_branch').value.trim() || 'main';

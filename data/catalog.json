@@ -8,14 +8,36 @@
   "currency": "$",
   "announce": "Envíos en todo Panamá · Personalizaciones por WhatsApp",
   "ctaCustom": "¡PERSONALIZA TU CLICKER AQUÍ!",
-  "adminPassHash": "1c590fe46278ea2f471995bb35e849eb72990aa6eb1f4da8147ce86fe81770de",
   "repo": "arlito331/mial",
   "branch": "main",
   "about": "MIAL es un taller de impresión 3D. Cada pieza se imprime por encargo, capa por capa, en el color y el diseño que el cliente pide. Nada es producción en masa: si lo quieres distinto, se hace distinto.",
   "shipping": "Entrega en Ciudad de Panamá y envíos a todo el país. El tiempo de impresión es de 1 a 4 días según el producto y la personalización.",
   "updated": "2026-12-08",
   "theme": "oscuro",
-  "topStyle": "plano"
+  "topStyle": "plano",
+  "users": [
+   {
+    "u": "ariel",
+    "n": "Ariel",
+    "r": "dueno",
+    "p": "f95d5663649ea5ae28a5773ac2bb968df1fcb9e9ec53c95e731a1d8deaa0869e",
+    "temp": true
+   },
+   {
+    "u": "alexander",
+    "n": "Alexander",
+    "r": "dueno",
+    "p": "d5e34ac6d40aa55a4080c31cfab70de7a96ba3a0ec893a111eec577899a802e6",
+    "temp": true
+   },
+   {
+    "u": "miro",
+    "n": "Miro",
+    "r": "dueno",
+    "p": "f36b5f3ae15f9f9a1b1c2c61e449fe5e2c9e35d85a1b698e0f94a8006f6e7e3f",
+    "temp": true
+   }
+  ]
  },
  "categories": [
   {
