@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" role="img" aria-label="MIAL">
+  <defs>
+    <linearGradient id="rb1" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#7c4dff"/><stop offset=".25" stop-color="#00b0ff"/>
+      <stop offset=".5" stop-color="#00c853"/><stop offset=".75" stop-color="#ffd400"/>
+      <stop offset="1" stop-color="#ff004d"/>
+    </linearGradient>
+  </defs>
+  <text x="0" y="112" font-family="Archivo Black, Arial Black, sans-serif" font-size="128" letter-spacing="-4" fill="currentColor">M</text>
+  <rect x="131" y="18" width="34" height="96" rx="17" fill="url(#rb1)"/>
+  <text x="178" y="112" font-family="Archivo Black, Arial Black, sans-serif" font-size="128" letter-spacing="-4" fill="currentColor">AL</text>
+  <text x="408" y="112" font-family="Archivo Black, Arial Black, sans-serif" font-size="46" letter-spacing="1" fill="currentColor" opacity=".5">3D</text>
+</svg>

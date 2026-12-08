@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" role="img" aria-label="MIAL 3D">
+  <defs>
+    <linearGradient id="rb2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff004d"/><stop offset=".25" stop-color="#ff7a00"/>
+      <stop offset=".45" stop-color="#ffd400"/><stop offset=".65" stop-color="#00c853"/>
+      <stop offset=".85" stop-color="#00b0ff"/><stop offset="1" stop-color="#7c4dff"/>
+    </linearGradient>
+    <mask id="slice">
+      <rect x="0" y="0" width="520" height="150" fill="#fff"/>
+      <rect x="0" y="42" width="520" height="7" fill="#000"/>
+      <rect x="0" y="70" width="520" height="7" fill="#000"/>
+      <rect x="0" y="98" width="520" height="7" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#slice)">
+    <text x="0" y="112" font-family="Archivo Black, Arial Black, sans-serif" font-size="128" letter-spacing="-4" fill="currentColor">MIAL</text>
+  </g>
+  <rect x="0" y="128" width="372" height="10" rx="5" fill="url(#rb2)"/>
+  <text x="392" y="112" font-family="Archivo Black, Arial Black, sans-serif" font-size="46" letter-spacing="1" fill="currentColor" opacity=".55">3D</text>
+</svg>

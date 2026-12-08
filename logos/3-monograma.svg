@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" role="img" aria-label="MIAL 3D">
+  <defs>
+    <linearGradient id="rb3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff004d"/><stop offset=".3" stop-color="#ffd400"/>
+      <stop offset=".6" stop-color="#00c853"/><stop offset="1" stop-color="#7c4dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="11" width="128" height="128" rx="32" fill="#111111"/>
+  <path d="M30 106 V50 L64 94 L98 50 V106" fill="none" stroke="url(#rb3)" stroke-width="15"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="156" y="94" font-family="Archivo Black, Arial Black, sans-serif" font-size="74" letter-spacing="-2" fill="currentColor">MIAL</text>
+  <text x="158" y="124" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="21" letter-spacing="10" fill="currentColor" opacity=".5">3D</text>
+</svg>
