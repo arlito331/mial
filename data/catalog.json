@@ -1,0 +1,354 @@
+{
+ "settings": {
+  "brand": "MIRXANDER",
+  "tagline": "Impresión 3D que se siente en la mano",
+  "sub": "Clickers, fidgets, articulados, llaveros y figuras. Hechos por encargo, en los colores que tú elijas.",
+  "whatsapp": "50760859711",
+  "whatsappShown": "6085-9711",
+  "currency": "$",
+  "announce": "Envíos en todo Panamá · Personalizaciones por WhatsApp",
+  "ctaCustom": "¡PERSONALIZA TU CLICKER AQUÍ!",
+  "adminPassHash": "1c590fe46278ea2f471995bb35e849eb72990aa6eb1f4da8147ce86fe81770de",
+  "repo": "arlito331/mirxander",
+  "branch": "main",
+  "about": "MIRXANDER es un taller de impresión 3D. Cada pieza se imprime por encargo, capa por capa, en el color y el diseño que el cliente pide. Nada es producción en masa: si lo quieres distinto, se hace distinto.",
+  "shipping": "Entrega en Ciudad de Panamá y envíos a todo el país. El tiempo de impresión es de 1 a 4 días según el producto y la personalización.",
+  "updated": "2026-12-08"
+ },
+ "categories": [
+  {
+   "id": "clickers",
+   "name": "Clickers 3D",
+   "icon": "🔘"
+  },
+  {
+   "id": "fidgets",
+   "name": "Fidgets",
+   "icon": "🌀"
+  },
+  {
+   "id": "articulados",
+   "name": "Juguetes articulados",
+   "icon": "🐉"
+  },
+  {
+   "id": "llaveros",
+   "name": "Llaveros personalizados",
+   "icon": "🔑"
+  },
+  {
+   "id": "figuras",
+   "name": "Figuras 3D",
+   "icon": "🗿"
+  },
+  {
+   "id": "gadgets",
+   "name": "Gadgets y accesorios",
+   "icon": "⚙️"
+  }
+ ],
+ "colors": [
+  {
+   "name": "Arcoíris",
+   "css": "linear-gradient(135deg,#ff004d,#ff7a00,#ffd400,#00c853,#00b0ff,#7c4dff)"
+  },
+  {
+   "name": "Degradado Fuego",
+   "css": "linear-gradient(135deg,#ff004d,#ff7a00,#ffd400)"
+  },
+  {
+   "name": "Degradado Océano",
+   "css": "linear-gradient(135deg,#00e5ff,#2979ff,#7c4dff)"
+  },
+  {
+   "name": "Degradado Neón",
+   "css": "linear-gradient(135deg,#00ff87,#60efff)"
+  },
+  {
+   "name": "Galaxia",
+   "css": "linear-gradient(135deg,#7c4dff,#ff00c8,#1a0033)"
+  },
+  {
+   "name": "Negro",
+   "css": "#111111"
+  },
+  {
+   "name": "Blanco",
+   "css": "#f5f5f5"
+  },
+  {
+   "name": "Rojo",
+   "css": "#ff1744"
+  },
+  {
+   "name": "Naranja",
+   "css": "#ff8a00"
+  },
+  {
+   "name": "Amarillo",
+   "css": "#ffd600"
+  },
+  {
+   "name": "Verde",
+   "css": "#00c853"
+  },
+  {
+   "name": "Azul",
+   "css": "#2979ff"
+  },
+  {
+   "name": "Morado",
+   "css": "#7c4dff"
+  },
+  {
+   "name": "Rosado",
+   "css": "#ff4fa3"
+  },
+  {
+   "name": "Turquesa",
+   "css": "#00e5c0"
+  },
+  {
+   "name": "Plateado",
+   "css": "linear-gradient(135deg,#d7d7d7,#9e9e9e,#f2f2f2)"
+  },
+  {
+   "name": "Dorado",
+   "css": "linear-gradient(135deg,#ffe082,#c9a227,#fff3c4)"
+  },
+  {
+   "name": "Brilla en la oscuridad",
+   "css": "linear-gradient(135deg,#d4ffcf,#7cff6b)"
+  },
+  {
+   "name": "Cambia con el calor",
+   "css": "linear-gradient(135deg,#ff6b6b,#ffd93d,#6bcBff)"
+  }
+ ],
+ "products": [
+  {
+   "id": "mx-001",
+   "name": "Clicker Infinito",
+   "cat": "clickers",
+   "price": 8,
+   "desc": "El clicker original de MIRXANDER. Botón con recorrido suave y sonido satisfactorio, impreso en una sola pieza. Cabe en el bolsillo y nunca se queda sin batería.",
+   "colors": [
+    "Arcoíris",
+    "Negro",
+    "Degradado Fuego",
+    "Degradado Océano"
+   ],
+   "photos": [],
+   "stock": 12,
+   "featured": true,
+   "custom": true,
+   "active": true,
+   "created": "2026-12-08"
+  },
+  {
+   "id": "mx-002",
+   "name": "Clicker Doble Botón",
+   "cat": "clickers",
+   "price": 11,
+   "desc": "Dos botones, dos sonidos distintos. Ideal para manos inquietas y para concentrarse en clase o en el trabajo.",
+   "colors": [
+    "Degradado Neón",
+    "Galaxia",
+    "Negro",
+    "Azul"
+   ],
+   "photos": [],
+   "stock": 8,
+   "featured": true,
+   "custom": true,
+   "active": true,
+   "created": "2026-12-08"
+  },
+  {
+   "id": "mx-003",
+   "name": "Fidget Slider Magnético",
+   "cat": "fidgets",
+   "price": 14,
+   "desc": "Deslizador con imanes: el movimiento se siente pesado y preciso. Uno de los favoritos para calmar la ansiedad.",
+   "colors": [
+    "Plateado",
+    "Negro",
+    "Degradado Océano"
+   ],
+   "photos": [],
+   "stock": 6,
+   "featured": true,
+   "custom": true,
+   "active": true,
+   "created": "2026-12-08"
+  },
+  {
+   "id": "mx-004",
+   "name": "Cubo Infinito",
+   "cat": "fidgets",
+   "price": 16,
+   "desc": "Ocho cubos unidos que giran sin fin. Impreso en colores degradados, se ve distinto desde cada ángulo.",
+   "colors": [
+    "Arcoíris",
+    "Galaxia",
+    "Degradado Fuego"
+   ],
+   "photos": [],
+   "stock": 5,
+   "featured": false,
+   "custom": true,
+   "active": true,
+   "created": "2026-12-08"
+  },
+  {
+   "id": "mx-005",
+   "name": "Dragón Articulado",
+   "cat": "articulados",
+   "price": 18,
+   "desc": "Dragón de 24 cm con cuerpo articulado que se mueve como si estuviera vivo. Impreso en una sola pieza, sin pegamento ni tornillos.",
+   "colors": [
+    "Arcoíris",
+    "Degradado Fuego",
+    "Brilla en la oscuridad",
+    "Verde"
+   ],
+   "photos": [],
+   "stock": 4,
+   "featured": true,
+   "custom": true,
+   "active": true,
+   "created": "2026-12-08"
+  },
+  {
+   "id": "mx-006",
+   "name": "Axolote Articulado",
+   "cat": "articulados",
+   "price": 15,
+   "desc": "El axolote más tierno, flexible de la cabeza a la cola. Perfecto para regalo.",
+   "colors": [
+    "Rosado",
+    "Degradado Neón",
+    "Blanco"
+   ],
+   "photos": [],
+   "stock": 7,
+   "featured": false,
+   "custom": true,
+   "active": true,
+   "created": "2026-12-08"
+  },
+  {
+   "id": "mx-007",
+   "name": "Llavero con tu Nombre",
+   "cat": "llaveros",
+   "price": 6,
+   "desc": "Tu nombre, palabra o frase impresa en 3D con el color que elijas. Letras gruesas y resistentes.",
+   "colors": [
+    "Negro",
+    "Arcoíris",
+    "Rojo",
+    "Azul",
+    "Dorado"
+   ],
+   "photos": [],
+   "stock": 25,
+   "featured": true,
+   "custom": true,
+   "active": true,
+   "created": "2026-12-08"
+  },
+  {
+   "id": "mx-008",
+   "name": "Llavero Placa Personalizada",
+   "cat": "llaveros",
+   "price": 8,
+   "desc": "Placa con nombre, número de teléfono o logo. Ideal para mochilas, llaves del carro y uniformes.",
+   "colors": [
+    "Negro",
+    "Plateado",
+    "Dorado",
+    "Degradado Océano"
+   ],
+   "photos": [],
+   "stock": 20,
+   "featured": false,
+   "custom": true,
+   "active": true,
+   "created": "2026-12-08"
+  },
+  {
+   "id": "mx-009",
+   "name": "Figura Coleccionable",
+   "cat": "figuras",
+   "price": 22,
+   "desc": "Figura decorativa impresa con alto detalle, hasta 15 cm. También la hacemos con tu diseño o personaje favorito.",
+   "colors": [
+    "Negro",
+    "Blanco",
+    "Galaxia",
+    "Dorado"
+   ],
+   "photos": [],
+   "stock": 3,
+   "featured": false,
+   "custom": true,
+   "active": true,
+   "created": "2026-12-08"
+  },
+  {
+   "id": "mx-010",
+   "name": "Maceta Geométrica",
+   "cat": "gadgets",
+   "price": 12,
+   "desc": "Maceta con patrón geométrico y plato integrado. Queda increíble en degradado.",
+   "colors": [
+    "Degradado Océano",
+    "Blanco",
+    "Negro",
+    "Verde"
+   ],
+   "photos": [],
+   "stock": 9,
+   "featured": false,
+   "custom": true,
+   "active": true,
+   "created": "2026-12-08"
+  },
+  {
+   "id": "mx-011",
+   "name": "Soporte para Celular",
+   "cat": "gadgets",
+   "price": 10,
+   "desc": "Soporte ajustable para escritorio o mesa de noche. Agarra firme y no raya la pantalla.",
+   "colors": [
+    "Negro",
+    "Arcoíris",
+    "Degradado Neón"
+   ],
+   "photos": [],
+   "stock": 14,
+   "featured": false,
+   "custom": true,
+   "active": true,
+   "created": "2026-12-08"
+  },
+  {
+   "id": "mx-012",
+   "name": "Organizador de Escritorio",
+   "cat": "gadgets",
+   "price": 17,
+   "desc": "Base para lápices, cables y audífonos, con compartimentos. Se puede imprimir con tu nombre grabado.",
+   "colors": [
+    "Negro",
+    "Blanco",
+    "Degradado Fuego"
+   ],
+   "photos": [],
+   "stock": 6,
+   "featured": false,
+   "custom": true,
+   "active": true,
+   "created": "2026-12-08"
+  }
+ ]
+}
