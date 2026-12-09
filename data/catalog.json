@@ -235,9 +235,9 @@
   },
   {
    "id": "mx-005",
-   "name": "Dragón Articulado",
+   "name": "Clicker de 5",
    "cat": "articulados",
-   "price": 18,
+   "price": 5,
    "desc": "Dragón de 24 cm con cuerpo articulado que se mueve como si estuviera vivo. Impreso en una sola pieza, sin pegamento ni tornillos.",
    "colors": [
     "Arcoíris",
@@ -245,12 +245,16 @@
     "Brilla en la oscuridad",
     "Verde"
    ],
-   "photos": [],
+   "photos": [
+    "photos/mx-005/1796779245388-0.jpg"
+   ],
    "stock": 4,
    "featured": true,
    "custom": true,
    "active": true,
-   "created": "2026-12-08"
+   "created": "2026-12-08",
+   "by": "Alexander",
+   "at": "2026-12-09"
   },
   {
    "id": "mx-006",
