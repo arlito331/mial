@@ -146,22 +146,25 @@
  "products": [
   {
    "id": "mx-001",
-   "name": "Clicker Infinito",
+   "name": "Clicker",
    "cat": "clickers",
-   "price": 8,
+   "price": 1,
    "desc": "El clicker original de MIAL. Botón con recorrido suave y sonido satisfactorio, impreso en una sola pieza. Cabe en el bolsillo y nunca se queda sin batería.",
    "colors": [
-    "Arcoíris",
     "Negro",
     "Degradado Fuego",
     "Degradado Océano"
    ],
-   "photos": [],
-   "stock": 12,
+   "photos": [
+    "photos/mx-001/1796774729021-0.jpg"
+   ],
+   "stock": 10,
    "featured": true,
    "custom": true,
    "active": true,
-   "created": "2026-12-08"
+   "created": "2026-12-08",
+   "by": "Alexander",
+   "at": "2026-12-09"
   },
   {
    "id": "mx-002",
