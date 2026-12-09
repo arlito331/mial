@@ -387,7 +387,7 @@
    ],
    "stock": 14,
    "featured": false,
-   "custom": true,
+   "custom": false,
    "active": true,
    "created": "2026-12-08",
    "by": "Alexander",
