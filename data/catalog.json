@@ -304,7 +304,7 @@
   },
   {
    "id": "mx-008",
-   "name": "Llavero Placa Personalizada",
+   "name": "Clicker de 8",
    "cat": "llaveros",
    "price": 8,
    "desc": "Placa con nombre, número de teléfono o logo. Ideal para mochilas, llaves del carro y uniformes.",
@@ -314,12 +314,16 @@
     "Dorado",
     "Degradado Océano"
    ],
-   "photos": [],
+   "photos": [
+    "photos/mx-008/1796779343935-0.jpg"
+   ],
    "stock": 20,
    "featured": false,
    "custom": true,
    "active": true,
-   "created": "2026-12-08"
+   "created": "2026-12-08",
+   "by": "Alexander",
+   "at": "2026-12-09"
   },
   {
    "id": "mx-009",
