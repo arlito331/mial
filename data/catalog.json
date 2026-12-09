@@ -373,21 +373,25 @@
   },
   {
    "id": "mx-011",
-   "name": "Soporte para Celular",
+   "name": "Mini onewheel",
    "cat": "gadgets",
-   "price": 10,
+   "price": 2,
    "desc": "Soporte ajustable para escritorio o mesa de noche. Agarra firme y no raya la pantalla.",
    "colors": [
     "Negro",
     "Arcoíris",
     "Degradado Neón"
    ],
-   "photos": [],
+   "photos": [
+    "photos/mx-011/1796779543125-0.jpg"
+   ],
    "stock": 14,
    "featured": false,
    "custom": true,
    "active": true,
-   "created": "2026-12-08"
+   "created": "2026-12-08",
+   "by": "Alexander",
+   "at": "2026-12-09"
   },
   {
    "id": "mx-012",
