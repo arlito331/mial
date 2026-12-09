@@ -280,9 +280,9 @@
   },
   {
    "id": "mx-007",
-   "name": "Llavero con tu Nombre",
+   "name": "Clicker de 7",
    "cat": "llaveros",
-   "price": 6,
+   "price": 7,
    "desc": "Tu nombre, palabra o frase impresa en 3D con el color que elijas. Letras gruesas y resistentes.",
    "colors": [
     "Negro",
@@ -291,12 +291,16 @@
     "Azul",
     "Dorado"
    ],
-   "photos": [],
+   "photos": [
+    "photos/mx-007/1796779308041-0.jpg"
+   ],
    "stock": 25,
    "featured": true,
    "custom": true,
    "active": true,
-   "created": "2026-12-08"
+   "created": "2026-12-08",
+   "by": "Alexander",
+   "at": "2026-12-09"
   },
   {
    "id": "mx-008",
