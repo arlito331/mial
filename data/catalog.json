@@ -395,21 +395,25 @@
   },
   {
    "id": "mx-012",
-   "name": "Organizador de Escritorio",
+   "name": "Spiky clicky ball",
    "cat": "gadgets",
-   "price": 17,
+   "price": 6,
    "desc": "Base para lápices, cables y audífonos, con compartimentos. Se puede imprimir con tu nombre grabado.",
    "colors": [
     "Negro",
     "Blanco",
     "Degradado Fuego"
    ],
-   "photos": [],
+   "photos": [
+    "photos/mx-012/1796779622261-0.jpg"
+   ],
    "stock": 6,
    "featured": false,
    "custom": true,
    "active": true,
-   "created": "2026-12-08"
+   "created": "2026-12-08",
+   "by": "Alexander",
+   "at": "2026-12-09"
   }
  ]
 }
