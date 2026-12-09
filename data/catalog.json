@@ -27,8 +27,7 @@
     "u": "miro",
     "n": "Miro",
     "r": "dueno",
-    "p": "f36b5f3ae15f9f9a1b1c2c61e449fe5e2c9e35d85a1b698e0f94a8006f6e7e3f",
-    "temp": true
+    "p": "3f37588730caaf694843a5a6515084068de36317989cedc75f3094d717077652"
    }
   ],
   "appV": 3
@@ -146,25 +145,22 @@
  "products": [
   {
    "id": "mx-001",
-   "name": "Clicker",
+   "name": "Clicker Infinito",
    "cat": "clickers",
-   "price": 1,
+   "price": 8,
    "desc": "El clicker original de MIAL. Botón con recorrido suave y sonido satisfactorio, impreso en una sola pieza. Cabe en el bolsillo y nunca se queda sin batería.",
    "colors": [
+    "Arcoíris",
     "Negro",
     "Degradado Fuego",
     "Degradado Océano"
    ],
-   "photos": [
-    "photos/mx-001/1796774729021-0.jpg"
-   ],
-   "stock": 10,
+   "photos": [],
+   "stock": 12,
    "featured": true,
    "custom": true,
    "active": true,
-   "created": "2026-12-08",
-   "by": "Alexander",
-   "at": "2026-12-09"
+   "created": "2026-12-08"
   },
   {
    "id": "mx-002",
