@@ -213,21 +213,25 @@
   },
   {
    "id": "mx-004",
-   "name": "Cubo Infinito",
+   "name": "Clicker de 4",
    "cat": "fidgets",
-   "price": 16,
+   "price": 4,
    "desc": "Ocho cubos unidos que giran sin fin. Impreso en colores degradados, se ve distinto desde cada ángulo.",
    "colors": [
     "Arcoíris",
     "Galaxia",
     "Degradado Fuego"
    ],
-   "photos": [],
+   "photos": [
+    "photos/mx-004/1796779214277-0.jpg"
+   ],
    "stock": 5,
    "featured": false,
    "custom": true,
    "active": true,
-   "created": "2026-12-08"
+   "created": "2026-12-08",
+   "by": "Alexander",
+   "at": "2026-12-09"
   },
   {
    "id": "mx-005",
