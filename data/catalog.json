@@ -168,9 +168,9 @@
   },
   {
    "id": "mx-002",
-   "name": "Clicker de 2",
+   "name": "Clicker Doble Botón",
    "cat": "clickers",
-   "price": 2,
+   "price": 11,
    "desc": "Dos botones, dos sonidos distintos. Ideal para manos inquietas y para concentrarse en clase o en el trabajo.",
    "colors": [
     "Degradado Neón",
@@ -178,38 +178,30 @@
     "Negro",
     "Azul"
    ],
-   "photos": [
-    "photos/mx-002/1796776580119-0.jpg"
-   ],
+   "photos": [],
    "stock": 8,
    "featured": true,
    "custom": true,
    "active": true,
-   "created": "2026-12-08",
-   "by": "Alexander",
-   "at": "2026-12-09"
+   "created": "2026-12-08"
   },
   {
    "id": "mx-003",
-   "name": "Clicker de 3",
-   "cat": "clickers",
-   "price": 3,
+   "name": "Fidget Slider Magnético",
+   "cat": "fidgets",
+   "price": 14,
    "desc": "Deslizador con imanes: el movimiento se siente pesado y preciso. Uno de los favoritos para calmar la ansiedad.",
    "colors": [
     "Plateado",
     "Negro",
     "Degradado Océano"
    ],
-   "photos": [
-    "photos/mx-003/1796776620884-0.jpg"
-   ],
+   "photos": [],
    "stock": 6,
    "featured": true,
    "custom": true,
    "active": true,
-   "created": "2026-12-08",
-   "by": "Alexander",
-   "at": "2026-12-09"
+   "created": "2026-12-08"
   },
   {
    "id": "mx-004",
