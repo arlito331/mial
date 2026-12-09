@@ -350,9 +350,9 @@
   },
   {
    "id": "mx-010",
-   "name": "Maceta Geométrica",
-   "cat": "gadgets",
-   "price": 12,
+   "name": "Clicker de 10",
+   "cat": "clickers",
+   "price": 10,
    "desc": "Maceta con patrón geométrico y plato integrado. Queda increíble en degradado.",
    "colors": [
     "Degradado Océano",
@@ -361,7 +361,7 @@
     "Verde"
    ],
    "photos": [
-    "photos/mx-010/1796774691337-0.jpg"
+    "photos/mx-010/1796779413632-0.jpg"
    ],
    "stock": 9,
    "featured": false,
