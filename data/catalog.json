@@ -191,21 +191,25 @@
   },
   {
    "id": "mx-003",
-   "name": "Fidget Slider Magnético",
-   "cat": "fidgets",
-   "price": 14,
+   "name": "Clicker de 3",
+   "cat": "clickers",
+   "price": 3,
    "desc": "Deslizador con imanes: el movimiento se siente pesado y preciso. Uno de los favoritos para calmar la ansiedad.",
    "colors": [
     "Plateado",
     "Negro",
     "Degradado Océano"
    ],
-   "photos": [],
+   "photos": [
+    "photos/mx-003/1796776620884-0.jpg"
+   ],
    "stock": 6,
    "featured": true,
    "custom": true,
    "active": true,
-   "created": "2026-12-08"
+   "created": "2026-12-08",
+   "by": "Alexander",
+   "at": "2026-12-09"
   },
   {
    "id": "mx-004",
