@@ -327,9 +327,9 @@
   },
   {
    "id": "mx-009",
-   "name": "Figura Coleccionable",
-   "cat": "figuras",
-   "price": 22,
+   "name": "Clicker de 9",
+   "cat": "clickers",
+   "price": 9,
    "desc": "Figura decorativa impresa con alto detalle, hasta 15 cm. También la hacemos con tu diseño o personaje favorito.",
    "colors": [
     "Negro",
@@ -337,12 +337,16 @@
     "Galaxia",
     "Dorado"
    ],
-   "photos": [],
+   "photos": [
+    "photos/mx-009/1796779378945-0.jpg"
+   ],
    "stock": 3,
    "featured": false,
    "custom": true,
    "active": true,
-   "created": "2026-12-08"
+   "created": "2026-12-08",
+   "by": "Alexander",
+   "at": "2026-12-09"
   },
   {
    "id": "mx-010",
