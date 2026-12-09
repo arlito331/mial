@@ -168,9 +168,9 @@
   },
   {
    "id": "mx-002",
-   "name": "Clicker Doble Botón",
+   "name": "Clicker De 2",
    "cat": "clickers",
-   "price": 11,
+   "price": 2,
    "desc": "Dos botones, dos sonidos distintos. Ideal para manos inquietas y para concentrarse en clase o en el trabajo.",
    "colors": [
     "Degradado Neón",
@@ -178,12 +178,16 @@
     "Negro",
     "Azul"
    ],
-   "photos": [],
+   "photos": [
+    "photos/mx-002/1796779152713-0.jpg"
+   ],
    "stock": 8,
    "featured": true,
    "custom": true,
    "active": true,
-   "created": "2026-12-08"
+   "created": "2026-12-08",
+   "by": "Alexander",
+   "at": "2026-12-09"
   },
   {
    "id": "mx-003",
