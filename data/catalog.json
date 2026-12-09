@@ -258,21 +258,25 @@
   },
   {
    "id": "mx-006",
-   "name": "Axolote Articulado",
+   "name": "Clicker de 6",
    "cat": "articulados",
-   "price": 15,
+   "price": 6,
    "desc": "El axolote más tierno, flexible de la cabeza a la cola. Perfecto para regalo.",
    "colors": [
     "Rosado",
     "Degradado Neón",
     "Blanco"
    ],
-   "photos": [],
+   "photos": [
+    "photos/mx-006/1796779276933-0.jpg"
+   ],
    "stock": 7,
    "featured": false,
    "custom": true,
    "active": true,
-   "created": "2026-12-08"
+   "created": "2026-12-08",
+   "by": "Alexander",
+   "at": "2026-12-09"
   },
   {
    "id": "mx-007",
