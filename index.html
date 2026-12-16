@@ -213,7 +213,9 @@ footer ul{list-style:none;padding:0;margin:0}
 .photos .pw{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;background:var(--soft)}
 .photos .pw img{width:100%;height:100%;object-fit:cover}
 .photos .pw .del{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:var(--bg);font-weight:900;font-size:12px;display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.25)}
-.photos .add{width:92px;height:92px;border-radius:12px;border:2.5px dashed var(--line);display:grid;place-items:center;font-size:24px;color:var(--ink2)}
+.photos .add{width:92px;height:92px;border-radius:12px;border:2.5px dashed var(--line);display:grid;place-items:center;color:var(--ink2);cursor:pointer}
+.photos .add span{font-size:11px;font-weight:900;line-height:1.35;text-align:center;text-transform:uppercase;letter-spacing:.03em}
+.photos .add:hover{border-color:var(--ink);color:var(--ink)}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140%);z-index:200;background:var(--ink);color:var(--bg);
  font-weight:800;font-size:14px;padding:14px 20px;border-radius:999px;transition:transform .25s ease;max-width:92vw;text-align:center}
 #toast.on{transform:translateX(-50%) translateY(0)}
@@ -393,7 +395,7 @@ body[data-top="degradado"] #cartBtn{background:#fff;color:#0a0a0a}
    El panel escribe en GitHub con la API de contenidos (llave privada
    guardada solo en este dispositivo), y GitHub Pages publica el cambio.
    =================================================================== */
-const APP_V = 5;
+const APP_V = 6;
 const REPO_DEFAULT = 'arlito331/mial', BRANCH_DEFAULT = 'main';
 const IS_LOCAL = ['localhost','127.0.0.1','0.0.0.0',''].includes(location.hostname) || location.protocol === 'file:';
 const LS = { tok:'mx_gh_token', admin:'mx_admin', cart:'mx_cart' };
@@ -819,18 +821,18 @@ function editProduct(id){
   const p = isNew ? { id:'mx-' + String(Date.now()).slice(-6), name:'', cat:(DB.categories[0]||{}).id, price:'', desc:'',
                       colors:[], photos:[], stock:0, featured:false, custom:true, active:true, created:today() }
                   : JSON.parse(JSON.stringify(DB.products.find(x=>x.id===id)));
-  window.PEDIT = p; window.PNEW = isNew;
+  window.PEDIT = p; window.PNEW = isNew; window.PDIRTY = false;
   drawProductForm(isNew);
 }
 function drawProductForm(isNew){
   if (isNew === undefined) isNew = !!window.PNEW;
   window.PNEW = isNew;
   const p = window.PEDIT;
-  $('#modal').innerHTML = `<div class="ov" onclick="if(event.target===this)closeModal()"><div class="sheet" style="max-width:720px;padding:26px">
-    <button class="x" onclick="closeModal()">✕</button>
+  $('#modal').innerHTML = `<div class="ov" onclick="if(event.target===this)cerrarForm()"><div class="sheet" style="max-width:720px;padding:26px">
+    <button class="x" onclick="cerrarForm()">✕</button>
     <h2 style="font-size:26px;margin-bottom:4px">${isNew?'Producto nuevo':'Editar producto'}</h2>
-    <p style="color:var(--ink2);font-weight:600;font-size:13px;margin:0 0 18px">Código: ${esc(p.id)}</p>
-    <div class="ff">
+    <p style="color:var(--ink2);font-weight:600;font-size:13px;margin:0 0 18px">${isNew?'Solo hace falta el nombre. Lo demás lo puedes llenar después.':'Código: ' + esc(p.id)}</p>
+    <div class="ff" oninput="marcarCambio()" onchange="marcarCambio()">
       <label class="full"><span>Nombre</span><input id="f_name" value="${esc(p.name)}" placeholder="Ej. Clicker Infinito"></label>
       <label><span>Categoría</span><select id="f_cat">${DB.categories.map(c=>`<option value="${c.id}" ${c.id===p.cat?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
       <label><span>Precio (${DB.settings.currency||'$'})${isOwner()?'':' — solo el dueño'}</span><input id="f_price" type="number" step="0.01" min="0" value="${esc(p.price)}" ${isOwner()?'':'disabled'}></label>
@@ -843,15 +845,17 @@ function drawProductForm(isNew){
       <div class="full"><span style="display:block;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;color:var(--ink2)">Fotos</span>
         <div class="photos">
           ${(p.photos||[]).map((f,i)=>`<div class="pw"><img src="${esc(srcOf(f))}" alt=""><button class="del" onclick="rmPhoto(${i})">✕</button></div>`).join('')}
-          <label class="add">+<input type="file" accept="image/*" multiple style="display:none" onchange="upPhotos(this.files)"></label>
+          <label class="add"><span>📷<br>Agregar<br>fotos</span><input type="file" accept="image/*" multiple style="display:none" onchange="upPhotos(this.files)"></label>
         </div>
-        <div class="note" style="margin-top:10px">Las fotos se suben al instante y se recortan a 1400 px para que la tienda cargue rápido.</div>
+        <div class="note" style="margin-top:10px">Elige una o varias fotos del teléfono. Se suben solas y se achican para que la tienda cargue rápido. La primera es la que sale en el catálogo.</div>
       </div>
       <label class="full"><span>Se puede personalizar con nombre o palabra</span><select id="f_custom"><option value="1" ${p.custom!==false?'selected':''}>Sí</option><option value="0" ${p.custom===false?'selected':''}>No</option></select></label>
       <label class="full"><span>Destacar como favorito</span><select id="f_feat"><option value="0" ${!p.featured?'selected':''}>No</option><option value="1" ${p.featured?'selected':''}>Sí, primero en la tienda</option></select></label>
     </div>
-    <div style="display:flex;gap:10px;margin-top:20px"><button class="btn" style="flex:1" onclick="saveProduct()">Guardar producto</button>
-      <button class="btn ghost" onclick="closeModal()">Cancelar</button></div>
+    <div style="position:sticky;bottom:-26px;margin:22px -26px -26px;padding:14px 26px 20px;background:var(--bg);border-top:2.5px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span id="pdirty" style="width:100%;font-size:12px;font-weight:900;color:#ff7a00;text-transform:uppercase;letter-spacing:.04em;display:${window.PDIRTY?'block':'none'}">● Falta guardar para que se vea en la tienda</span>
+      <button class="btn" style="flex:1;min-width:170px" onclick="saveProduct()">Guardar producto</button>
+      <button class="btn ghost" onclick="cerrarForm()">Cancelar</button></div>
   </div></div>`;
   document.body.style.overflow = 'hidden';
 }
@@ -865,11 +869,16 @@ function readForm(){
 }
 function toggleColor(name){
   const p = window.PEDIT; p.colors = p.colors || [];
-  readForm();
+  readForm(); window.PDIRTY = true;
   p.colors = p.colors.includes(name) ? p.colors.filter(c=>c!==name) : [...p.colors, name];
   drawProductForm();
 }
-function rmPhoto(i){ readForm(); window.PEDIT.photos.splice(i,1); drawProductForm(); toast('Foto quitada — guarda el producto para aplicarlo'); }
+function rmPhoto(i){ readForm(); window.PEDIT.photos.splice(i,1); window.PDIRTY = true; drawProductForm(); toast('Foto quitada — guarda el producto para aplicarlo'); }
+function marcarCambio(){ window.PDIRTY = true; const d = $('#pdirty'); if (d) d.style.display = 'block'; }
+function cerrarForm(){
+  if (window.PDIRTY && !confirm('Tienes cambios sin guardar. ¿Salir sin guardar?')) return;
+  window.PDIRTY = false; closeModal();
+}
 async function saveProduct(){
   readForm(); const p = window.PEDIT;
   if (!p.name){ toast('Ponle un nombre al producto'); $('#f_name') && $('#f_name').focus(); return; }
@@ -881,7 +890,7 @@ async function saveProduct(){
   else DB.products = DB.products.map(x => x.id === p.id ? p : x);
   const ok = await withSave((isNew?'Agregar ':'Editar ') + p.name);
   if (ok){
-    closeModal(); paintTabs(); tabProductos();
+    window.PDIRTY = false; closeModal(); paintTabs(); tabProductos();
     toast(isNew ? `"${esc(p.name)}" agregado ✓ — ya está en la tienda` : 'Guardado ✓ — la tienda se actualiza en menos de un minuto');
   } else {
     DB.products = antes;
@@ -923,7 +932,8 @@ async function upPhotos(files){
       drawProductForm(); return;
     }
   }
-  toast('Fotos subidas ✓ — guarda el producto para que aparezcan');
+  window.PDIRTY = true;
+  toast('Fotos subidas ✓ — ahora toca Guardar producto');
   drawProductForm();
 }
 </script>
