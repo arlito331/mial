@@ -386,7 +386,7 @@ body[data-top="degradado"] #cartBtn{background:#fff;color:#0a0a0a}
    El panel escribe en GitHub con la API de contenidos (llave privada
    guardada solo en este dispositivo), y GitHub Pages publica el cambio.
    =================================================================== */
-const APP_V = 3;
+const APP_V = 4;
 const REPO_DEFAULT = 'arlito331/mial', BRANCH_DEFAULT = 'main';
 const IS_LOCAL = ['localhost','127.0.0.1','0.0.0.0',''].includes(location.hostname) || location.protocol === 'file:';
 const LS = { tok:'mx_gh_token', admin:'mx_admin', cart:'mx_cart' };
@@ -812,10 +812,12 @@ function editProduct(id){
   const p = isNew ? { id:'mx-' + String(Date.now()).slice(-6), name:'', cat:(DB.categories[0]||{}).id, price:'', desc:'',
                       colors:[], photos:[], stock:0, featured:false, custom:true, active:true, created:today() }
                   : JSON.parse(JSON.stringify(DB.products.find(x=>x.id===id)));
-  window.PEDIT = p;
+  window.PEDIT = p; window.PNEW = isNew;
   drawProductForm(isNew);
 }
 function drawProductForm(isNew){
+  if (isNew === undefined) isNew = !!window.PNEW;
+  window.PNEW = isNew;
   const p = window.PEDIT;
   $('#modal').innerHTML = `<div class="ov" onclick="if(event.target===this)closeModal()"><div class="sheet" style="max-width:720px;padding:26px">
     <button class="x" onclick="closeModal()">✕</button>
@@ -841,7 +843,7 @@ function drawProductForm(isNew){
       <label class="full"><span>Se puede personalizar con nombre o palabra</span><select id="f_custom"><option value="1" ${p.custom!==false?'selected':''}>Sí</option><option value="0" ${p.custom===false?'selected':''}>No</option></select></label>
       <label class="full"><span>Destacar como favorito</span><select id="f_feat"><option value="0" ${!p.featured?'selected':''}>No</option><option value="1" ${p.featured?'selected':''}>Sí, primero en la tienda</option></select></label>
     </div>
-    <div style="display:flex;gap:10px;margin-top:20px"><button class="btn" style="flex:1" onclick="saveProduct(${isNew})">Guardar producto</button>
+    <div style="display:flex;gap:10px;margin-top:20px"><button class="btn" style="flex:1" onclick="saveProduct()">Guardar producto</button>
       <button class="btn ghost" onclick="closeModal()">Cancelar</button></div>
   </div></div>`;
   document.body.style.overflow = 'hidden';
@@ -858,13 +860,14 @@ function toggleColor(name){
   const p = window.PEDIT; p.colors = p.colors || [];
   readForm();
   p.colors = p.colors.includes(name) ? p.colors.filter(c=>c!==name) : [...p.colors, name];
-  drawProductForm(false);
+  drawProductForm();
 }
-function rmPhoto(i){ readForm(); window.PEDIT.photos.splice(i,1); drawProductForm(false); toast('Foto quitada — guarda el producto para aplicarlo'); }
-async function saveProduct(isNew){
+function rmPhoto(i){ readForm(); window.PEDIT.photos.splice(i,1); drawProductForm(); toast('Foto quitada — guarda el producto para aplicarlo'); }
+async function saveProduct(){
   readForm(); const p = window.PEDIT;
   if (!p.name){ toast('Ponle un nombre al producto'); return; }
   p.by = myName(); p.at = today();
+  const isNew = !DB.products.some(x => x.id === p.id);
   if (isNew) DB.products.unshift(p);
   else DB.products = DB.products.map(x => x.id === p.id ? p : x);
   closeModal();
@@ -901,11 +904,11 @@ async function upPhotos(files){
       p.photos = p.photos || []; p.photos.push(path);
     } catch(e){
       toast('No se pudo subir la foto: ' + esc(e.message === 'BADTOKEN' ? 'la llave no sirve' : e.message), 5000);
-      drawProductForm(false); return;
+      drawProductForm(); return;
     }
   }
   toast('Fotos subidas ✓ — guarda el producto para que aparezcan');
-  drawProductForm(false);
+  drawProductForm();
 }
 </script>
 

@@ -30,12 +30,17 @@
     "p": "96a3fba78ba51bc3ef8d918709f84ecc12121c5270aaf9eedc964cb6f38a9adb"
    }
   ],
-  "appV": 3
+  "appV": 4
  },
  "categories": [
   {
    "id": "clickers",
-   "name": "Finger skateboard",
+   "name": "Clickers 3D",
+   "icon": "🔘"
+  },
+  {
+   "id": "finger",
+   "name": "Finger skateboards",
    "icon": "🛹"
   },
   {
@@ -143,6 +148,58 @@
   }
  ],
  "products": [
+  {
+   "id": "mx-304073",
+   "name": "Finger skateboard",
+   "cat": "finger",
+   "price": 0,
+   "desc": "RECUPERADO — esta foto se había subido pero el producto no se guardó por un error. Ponle nombre, precio y descripción, marca \"visible en la tienda\" y guarda.",
+   "colors": [],
+   "photos": [
+    "photos/mx-304073/1796816358482-0.jpg"
+   ],
+   "stock": 0,
+   "featured": false,
+   "custom": true,
+   "active": false,
+   "created": "2026-12-16"
+  },
+  {
+   "id": "mx-190513",
+   "name": "Twisty fidget toy",
+   "cat": "fidgets",
+   "price": 0,
+   "desc": "RECUPERADO — esta foto se había subido pero el producto no se guardó por un error. Ponle nombre, precio y descripción, marca \"visible en la tienda\" y guarda.",
+   "colors": [],
+   "photos": [
+    "photos/mx-190513/1797381259164-0.jpg",
+    "photos/mx-585975/1796776643526-0.jpg"
+   ],
+   "stock": 0,
+   "featured": false,
+   "custom": true,
+   "active": false,
+   "created": "2026-12-16"
+  },
+  {
+   "id": "mx-300848",
+   "name": "Fotos recuperadas (ponle nombre)",
+   "cat": "clickers",
+   "price": 0,
+   "desc": "RECUPERADO — esta foto se había subido pero el producto no se guardó por un error. Ponle nombre, precio y descripción, marca \"visible en la tienda\" y guarda.",
+   "colors": [],
+   "photos": [
+    "photos/mx-300848/1796776332631-0.jpg",
+    "photos/mx-389319/1796776411939-0.jpg",
+    "photos/mx-501608/1796776522429-0.jpg",
+    "photos/mx-433263/1796776476160-0.jpg"
+   ],
+   "stock": 0,
+   "featured": false,
+   "custom": true,
+   "active": false,
+   "created": "2026-12-16"
+  },
   {
    "id": "mx-001",
    "name": "Clicker de 1",
